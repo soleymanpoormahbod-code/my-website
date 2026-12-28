@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ef4056">
+<title>دیجی حالا | خرید آنلاین</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--red:#ef4056;--ink:#30343b;--muted:#81858b;--line:#e9eaed;--bg:#f4f5f7;--green:#00a86b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input{font:inherit}a{color:inherit;text-decoration:none}
+.top{background:#222;color:#fff;text-align:center;padding:7px 12px;font-size:12px}.top b{color:#ffd166}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000b}
+.head{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:22px}
+.logo{font-size:27px;font-weight:900;color:var(--red);white-space:nowrap;letter-spacing:-1px}.logo small{display:block;color:#8b8e94;font-size:10px;letter-spacing:1px;font-weight:500;margin-top:-5px}
+.search{flex:1;position:relative}.search input{width:100%;border:0;outline:0;background:#f1f2f4;border-radius:9px;padding:13px 45px 13px 15px;font-size:13px}.search:before{content:"⌕";position:absolute;right:15px;top:3px;font-size:27px;color:#777}
+.actions{display:flex;align-items:center;gap:10px}.login,.cart{border:1px solid #ddd;background:#fff;border-radius:8px;padding:9px 13px;font-size:12px;cursor:pointer}.cart{background:#fff7f8;border-color:#ffd5db;color:var(--red)}
+nav{border-top:1px solid #f1f1f1;max-width:1200px;margin:auto;padding:10px 18px;display:flex;gap:25px;font-size:12px;color:#62666d;overflow:auto;white-space:nowrap}
+nav a:first-child{color:var(--red);font-weight:700}
+main{max-width:1200px;margin:20px auto;padding:0 18px}
+.hero{background:linear-gradient(110deg,#8c1838,#ed4059 52%,#ff8b65);border-radius:16px;min-height:230px;color:white;display:flex;align-items:center;justify-content:space-between;padding:28px 6%;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff33;border-radius:50%;left:8%;top:-100px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.hero-copy{position:relative;z-index:1}.hero .tag{font-size:12px;background:#ffffff24;padding:6px 12px;border-radius:20px}.hero h1{font-size:clamp(25px,4vw,42px);margin:15px 0 5px}.hero p{margin:0 0 18px;color:#ffe7e9;font-size:13px}.hero button{border:0;background:#fff;color:#c52645;border-radius:8px;padding:10px 19px;font-weight:800;cursor:pointer}
+.hero-art{font-size:100px;filter:drop-shadow(0 12px 12px #4b102955);position:relative;z-index:1}
+.section{margin:27px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h2{font-size:18px;margin:0}.section-title span{font-size:11px;color:var(--red)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 8px;text-align:center;font-size:12px;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:#ffb5bf}.cat i{font-style:normal;display:block;font-size:29px;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0;transition:.2s}.product:hover{box-shadow:0 8px 24px #2221;transform:translateY(-3px)}.pic{height:150px;border-radius:9px;background:linear-gradient(145deg,#f5f6f8,#e9ebef);display:grid;place-items:center;font-size:68px;margin-bottom:12px}.product h3{font-size:13px;line-height:1.8;height:48px;margin:0 0 7px;font-weight:600}.meta{color:var(--muted);font-size:10px}.price-row{display:flex;justify-content:space-between;align-items:end;margin-top:15px;gap:6px}.price{font-size:14px;font-weight:800;white-space:nowrap}.price small{font-size:10px;font-weight:400}.discount{font-size:10px;background:#fff0f1;color:var(--red);padding:3px 6px;border-radius:5px}.add{margin-top:11px;width:100%;border:1px solid #ffd0d6;background:#fff8f9;color:var(--red);padding:8px;border-radius:7px;font-size:11px;cursor:pointer}.add:hover{background:var(--red);color:white}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}.trust div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;text-align:center;font-size:11px;color:#666}.trust b{display:block;color:#333;font-size:12px;margin-top:5px}
+footer{background:#fff;border-top:1px solid var(--line);margin-top:40px;padding:28px 18px;color:#777;font-size:11px}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-size:19px;color:var(--red)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#24282f;color:#fff;padding:12px 20px;border-radius:9px;font-size:12px;z-index:20;transition:.25s;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.head{gap:10px;flex-wrap:wrap}.logo{font-size:23px}.search{order:3;flex-basis:100%}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.hero{min-height:200px}.hero-art{font-size:70px}.trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.hero-art{display:none}.hero{padding:25px}.products{gap:9px}.product{padding:9px}.pic{height:115px;font-size:52px}}
+</style>
+</head>
+<body>
+<div class="top">ارسال رایگان برای سفارش‌های منتخب <b>· پیشنهادهای ویژه دیجی حالا</b></div>
+<header>
+  <div class="head">
+    <a class="logo" href="#">دیجی حالا<small>DIGI HALA · خرید هوشمند</small></a>
+    <div class="search"><input id="search" type="search" placeholder="جست‌وجوی کالا، برند یا دسته‌بندی..."></div>
+    <div class="actions"><button class="login" onclick="notify('این یک فروشگاه نمایشی است؛ ورود واقعی فعال نیست.')">ورود | ثبت‌نام</button><button class="cart" onclick="notify('تعداد کالاهای سبد خرید: '+cart)">🛒 سبد خرید <b id="cartCount">0</b></button></div>
+  </div>
+  <nav><a href="#">☰ دسته‌بندی کالاها</a><a href="#products">پرفروش‌ترین‌ها</a><a href="#categories">دسته‌بندی‌ها</a><a href="#offers">پیشنهاد شگفت‌انگیز</a><a href="#footer">درباره دیجی حالا</a></nav>
+</header>
+<main>
+  <section class="hero" id="offers">
+    <div class="hero-copy"><span class="tag">پیشنهاد ویژه امروز</span><h1>خرید خوب، همین حالا!</h1><p>کالاهای محبوبت رو ساده‌تر پیدا کن و از خرید آنلاین لذت ببر.</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div>
+    <div class="hero-art">🛍️</div>
+  </section>
+  <section class="section" id="categories">
+    <div class="section-title"><h2>دسته‌بندی‌های محبوب</h2><span>همه دسته‌ها ←</span></div>
+    <div class="categories">
+      <a class="cat" href="#products"><i>📱</i>موبایل و دیجیتال</a><a class="cat" href="#products"><i>💻</i>لپ‌تاپ و کامپیوتر</a><a class="cat" href="#products"><i>🎧</i>صوتی و تصویری</a><a class="cat" href="#products"><i>⌚</i>ساعت و هوشمند</a><a class="cat" href="#products"><i>🏠</i>خانه و آشپزخانه</a><a class="cat" href="#products"><i>🎮</i>بازی و سرگرمی</a>
+    </div>
+  </section>
+  <section class="section" id="products">
+    <div class="section-title"><h2>منتخب دیجی حالا</h2><span>نمایش آزمایشی محصولات</span></div>
+    <div class="products" id="productGrid">
+      <article class="product" data-name="گوشی هوشمند مدل نوا"><div class="pic">📱</div><div class="meta">موبایل · دیجیتال</div><h3>گوشی هوشمند مدل نوا، حافظه ۱۲۸ گیگابایت</h3><div class="price-row"><span class="price">۱۸,۹۹۰,۰۰۰ <small>تومان</small></span><span class="discount">۱۲٪ تخفیف</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="هدفون بی سیم"><div class="pic">🎧</div><div class="meta">لوازم جانبی · صوتی</div><h3>هدفون بی‌سیم با حذف نویز و باتری قدرتمند</h3><div class="price-row"><span class="price">۲,۴۵۰,۰۰۰ <small>تومان</small></span><span class="discount">ویژه</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="ساعت هوشمند"><div class="pic">⌚</div><div class="meta">گجت · پوشیدنی</div><h3>ساعت هوشمند با نمایشگر رنگی و پایش فعالیت</h3><div class="price-row"><span class="price">۳,۱۲۰,۰۰۰ <small>تومان</small></span><span class="discount">۸٪ تخفیف</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="لپ تاپ سبک"><div class="pic">💻</div><div class="meta">کامپیوتر · لپ‌تاپ</div><h3>لپ‌تاپ سبک مناسب کارهای روزمره و دانشجویی</h3><div class="price-row"><span class="price">۳۲,۸۰۰,۰۰۰ <small>تومان</small></span><span class="discount">پیشنهاد</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="دوربین عکاسی"><div class="pic">📷</div><div class="meta">عکاسی · دیجیتال</div><h3>دوربین دیجیتال کامپکت برای ثبت لحظه‌ها</h3><div class="price-row"><span class="price">۹,۷۵۰,۰۰۰ <small>تومان</small></span><span class="discount">۵٪ تخفیف</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="اسپیکر بلوتوث"><div class="pic">🔊</div><div class="meta">صوتی · لوازم جانبی</div><h3>اسپیکر بلوتوث قابل حمل با صدای شفاف</h3><div class="price-row"><span class="price">۱,۸۹۰,۰۰۰ <small>تومان</small></span><span class="discount">جدید</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="کنسول بازی"><div class="pic">🎮</div><div class="meta">بازی · سرگرمی</div><h3>دسته بازی بی‌سیم با طراحی ارگونومیک</h3><div class="price-row"><span class="price">۲,۹۹۰,۰۰۰ <small>تومان</small></span><span class="discount">۱۰٪ تخفیف</span></div><button class="add">افزودن به سبد خرید</button></article>
+      <article class="product" data-name="قهوه ساز"><div class="pic">☕</div><div class="meta">خانه · آشپزخانه</div><h3>قهوه‌ساز جمع‌وجور برای شروع یک روز عالی</h3><div class="price-row"><span class="price">۴,۲۵۰,۰۰۰ <small>تومان</small></span><span class="discount">ویژه</span></div><button class="add">افزودن به سبد خرید</button></article>
+    </div>
+  </section>
+  <section class="trust"><div>🚚<b>ارسال سریع</b>تجربه خرید آسان</div><div>🛡️<b>خرید مطمئن</b>دموی رابط کاربری</div><div>💬<b>پشتیبانی</b>همراه مشتری</div><div>↩️<b>بازگشت کالا</b>نمایش قابلیت فروشگاه</div></section>
+</main>
+<footer id="footer"><div class="foot"><div><strong>دیجی حالا</strong><p>یک فروشگاه اینترنتی نمایشی برای تمرین طراحی وب</p></div><div>این وب‌سایت مستقل و غیررسمی است و به دیجی‌کالا وابستگی ندارد.<br>محصولات، قیمت‌ها و امکانات خرید صرفاً نمونه هستند.</div><div>© ۱۴۰۵ دیجی حالا</div></div></footer>
+<div id="toast"></div>
+<script>
+let cart=0;function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{cart++;document.getElementById('cartCount').textContent=cart;notify('کالا به سبد خرید نمایشی اضافه شد.')}));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.product').forEach(p=>{p.style.display=p.dataset.name.toLowerCase().includes(q)||p.textContent.toLowerCase().includes(q)?'':'none'})});
+</script>
+</body>
+</html>
