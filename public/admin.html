@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت آدمک استور</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-container">
+    <section id="loginBox" class="admin-box">
+      <h1>مدیریت آدمک استور</h1>
+      <p class="muted">برای ورود اطلاعات مدیر را وارد کن.</p>
+
+      <form id="loginForm">
+        <label>نام کاربری</label>
+        <input name="username" required value="12345">
+
+        <label>رمز عبور</label>
+        <input name="password" type="password" required>
+
+        <button class="main-button">ورود به مدیریت</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-heading">
+        <div>
+          <h1>پنل مدیریت آدمک</h1>
+          <p class="muted">مدیریت سفارش‌ها و محصولات</p>
+        </div>
+        <button id="logoutButton" class="logout-button">خروج</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <span>تعداد سفارش‌ها</span>
+          <strong id="orderCount">۰</strong>
+        </div>
+        <div class="stat-card">
+          <span>تعداد محصولات</span>
+          <strong id="adminProductCount">۰</strong>
+        </div>
+      </div>
+
+      <section class="admin-box">
+        <h2>سفارش‌های مشتریان</h2>
+        <div id="ordersList">در حال دریافت سفارش‌ها...</div>
+      </section>
+
+      <section class="admin-box">
+        <h2>افزودن محصول جدید</h2>
+        <form id="productForm">
+          <label>نام محصول</label>
+          <input name="name" required>
+
+          <label>دسته‌بندی</label>
+          <input name="category" required placeholder="مثلاً هودی">
+
+          <label>قیمت به تومان</label>
+          <input name="price" type="number" min="0" required>
+
+          <label>موجودی انبار</label>
+          <input name="stock" type="number" min="0" required>
+
+          <label>آدرس تصویر</label>
+          <input name="image" placeholder="/images/hoodie-black.svg">
+
+          <label>توضیحات</label>
+          <textarea name="description" rows="3"></textarea>
+
+          <button class="main-button">ثبت محصول</button>
+        </form>
+        <p id="productMessage"></p>
+      </section>
+
+      <section class="admin-box">
+        <h2>محصولات ثبت‌شده</h2>
+        <div id="adminProducts">در حال دریافت محصولات...</div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
